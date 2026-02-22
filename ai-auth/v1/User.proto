@@ -52,6 +52,7 @@ message IProvider {
   optional IProviderData email = 1;
   optional IProviderData visitor = 2;
   optional IGoogleProviderData google = 3;
+  optional IAppleProviderData apple = 4;
 }
 
 message IProviderData {
@@ -76,6 +77,12 @@ message IGoogleProviderData {
   optional string azp = 15; // authorized party
   optional int64 nbf = 16; // not before time
   optional string jti = 17; // JWT ID
+}
+
+message IAppleProviderData {
+  string id = 1; // Apple user identifier (sub claim — stable, opaque, unique per team)
+  optional string email = 2; // User's email (may be private relay @privaterelay.appleid.com)
+  optional string name = 3; // User's full name (only provided on first sign-in)
 }
 
 enum IUserRole {
